@@ -9,26 +9,23 @@ reverse_sequence = methionine_sequence.lower() [::-1]
 print("Methionine Sequence", reverse_sequence)
 
 #----------------------------------------------------
-
 #Exercise 1.1 Part 2
 #Variable Identity
 methionine_sequence = 'ATG'
 dna_sequence = 'gcatcacgttatgtcgactctgtgtggcgtctgctggg'
-sequence_length = len(dna_sequence)
 
 #Compute Variable values
 first_translation_frame_start = dna_sequence[0:]
 second_translation_frame_start = dna_sequence[1:]
 third_translation_frame_start = dna_sequence[2:]
 PositionOfATG = dna_sequence.find(methionine_sequence.lower()) + 1
-Methionine_Frame = (PositionOfATG) % 3
+Methionine_Frame = PositionOfATG % 3
 
 #Output results
 print("Methionine Position", PositionOfATG)
 print("Methionine Located in Frame" , Methionine_Frame)
 
 #------------------------------------------------------
-
 # Program input
 cars = 100
 people_per_car = 4
