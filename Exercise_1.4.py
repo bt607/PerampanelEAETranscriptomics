@@ -21,8 +21,8 @@ def find_start_codon(sequence, codon):
 
 # Function Two - Determining if the sequence has a frame 1 Met codon
 def find_frame(sequence,codon):
-    position = sequence.find(codon) + 1
-    frame = position % 3
+    position = sequence.find(codon)
+    frame = position % 3 + 1
 
     if frame == 1:
         start = True
