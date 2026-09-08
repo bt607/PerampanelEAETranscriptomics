@@ -9,7 +9,7 @@ Unknown_seq_2 = "GCGATCGAGCTAGCTAGCTAGCTAGCTGGGTAGGGCTGGATCGGATCGGATGACTGGGATTCC
 Unknown_seq_3 = "AGCTACGTAGCTAGCTTGGTCCCTAGCTAGCTATGGTCAAAGCCCTAGCTCAGCTCCCGATCCGATCGCTAGCTGTAGTCGATGGTGGTAGCTAGGCTAGCTGATCGATCGA"
 
 #-------------------------------------------------
-# Determining if the SASP gene starts with a Met codon
+# Function One - Determining if the sequence starts with a Met codon
 def find_start_codon(sequence, codon):
     start_codon = sequence.find(codon)
 
@@ -19,7 +19,7 @@ def find_start_codon(sequence, codon):
         inicodon = False
     return inicodon
 
-# Determining if the SASP gene has a frame 1 start codon
+# Function Two - Determining if the sequence has a frame 1 Met codon
 def find_frame(sequence,codon):
     position = sequence.find(codon) + 1
     frame = position % 3
@@ -30,11 +30,11 @@ def find_frame(sequence,codon):
         start = False
     return start
 
-#Determining the number of nucleotides in the SASP gene
+# Function Three - Determining the number of nucleotides in the sequence
 def length(sequence):
     return len(sequence)
 
-#Determining the number of amino-acids in the SASP gene
+# Function Four - Determining the number of amino-acids in the sequence
 def amino_acid_count(sequence,codon, codon_2):
     start_position = min(sequence.find(codon), sequence.find(codon_2))
     count = 0
@@ -48,7 +48,7 @@ def amino_acid_count(sequence,codon, codon_2):
             count = count + 1
     return count
 
-#Determining the GC content (% G or C nucleotides) in the gene
+# Function Five - Determining the GC content (% G or C nucleotides) in the sequence
 def gc_content(sequence):
     g_count = 0
     c_count = 0
@@ -64,14 +64,14 @@ def gc_content(sequence):
 
 #-----------------------------------------------------------
 #Output Results
-inicodon = find_start_codon(Unknown_seq_3, methionine_sequence)
+inicodon = find_start_codon(Anthrax_sequence, methionine_sequence)
 print("The [SASP] gene starts with Methionine:", inicodon)
 
-start = find_frame(Unknown_seq_3,methionine_sequence)
+start = find_frame(Anthrax_sequence,methionine_sequence)
 print("The [SASP] gene has a frame 1 Met codon:", start)
-print("There are", length(Unknown_seq_3), "nucleotides in the gene.")
+print("There are", length(Anthrax_sequence), "nucleotides in the gene.")
 
 codon = methionine_sequence
 codon_2= leucine_sequence
-print("The [SASP] gene has", amino_acid_count(Unknown_seq_3, codon, codon_2), "amino acids")
-print("The GC content of the [SASP] gene is", gc_content(Unknown_seq_3))
+print("The [SASP] gene has", amino_acid_count(Anthrax_sequence, codon, codon_2), "amino acids")
+print("The GC content of the [SASP] gene is", gc_content(Anthrax_sequence))

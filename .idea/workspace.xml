@@ -4,14 +4,11 @@
     <option name="autoReloadType" value="ALL" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="a017ce12-d3c6-4546-a322-060b587649ee" name="Changes" comment="Exercise 1.1 and 1.2 - Revised Version">
-      <change afterPath="$PROJECT_DIR$/Exercise_1.2.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Exercise_1.3.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Exercise_1.4.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Exercise_1.5.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Exercise_1.6.py" afterDir="false" />
+    <list default="true" id="a017ce12-d3c6-4546-a322-060b587649ee" name="Changes" comment="Exercise 1.1 - 1.6: Completed">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Homework#1.py" beforeDir="false" afterPath="$PROJECT_DIR$/Exercise_1.1.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Exercise_1.3.py" beforeDir="false" afterPath="$PROJECT_DIR$/Exercise_1.3.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Exercise_1.4.py" beforeDir="false" afterPath="$PROJECT_DIR$/Exercise_1.4.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Exercise_1.5.py" beforeDir="false" afterPath="$PROJECT_DIR$/Exercise_1.5.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -52,6 +49,8 @@
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
     "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "Python.Exercise_1.1.executor": "Run",
+    "Python.Exercise_1.2.executor": "Run",
     "Python.Exercise_1.3.executor": "Run",
     "Python.Exercise_1.4.executor": "Run",
     "Python.Exercise_1.5.executor": "Run",
@@ -81,7 +80,7 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1787924432661</updated>
-      <workItem from="1787924433699" duration="63020000" />
+      <workItem from="1787924433699" duration="98363000" />
     </task>
     <task id="LOCAL-00001" summary="Exercise 1.1 and 1.2">
       <option name="closed" value="true" />
@@ -107,7 +106,23 @@
       <option name="project" value="LOCAL" />
       <updated>1788195604131</updated>
     </task>
-    <option name="localTasksCounter" value="4" />
+    <task id="LOCAL-00004" summary="Exercise 1.1 (Part 1 &amp; 2) - Completed">
+      <option name="closed" value="true" />
+      <created>1788639811965</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1788639811965</updated>
+    </task>
+    <task id="LOCAL-00005" summary="Exercise 1.1 - 1.6: Completed">
+      <option name="closed" value="true" />
+      <created>1788640148891</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1788640148891</updated>
+    </task>
+    <option name="localTasksCounter" value="6" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -117,14 +132,20 @@
     <MESSAGE value="Exercise 1.1 and 1.2" />
     <MESSAGE value="Exercise 1.1 and 1.2 - Name Update" />
     <MESSAGE value="Exercise 1.1 and 1.2 - Revised Version" />
-    <option name="LAST_COMMIT_MESSAGE" value="Exercise 1.1 and 1.2 - Revised Version" />
+    <MESSAGE value="Exercises 1.1 - 1.6: Completed" />
+    <MESSAGE value="Exercise 1.1 through 1.6" />
+    <MESSAGE value="Exercise 1.1 (Part 1 &amp; 2) - Completed" />
+    <MESSAGE value="Exercise 1.1 - 1.6: Completed" />
+    <option name="LAST_COMMIT_MESSAGE" value="Exercise 1.1 - 1.6: Completed" />
   </component>
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
-    <SUITE FILE_PATH="coverage/BINF5240_Class$Exercise_1_6.coverage" NAME="Exercise_1.6 Coverage Results" MODIFIED="1788638554817" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/BINF5240_Class$Exercise_1_6.coverage" NAME="Exercise_1.6 Coverage Results" MODIFIED="1788749301368" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
     <SUITE FILE_PATH="coverage/BINF5240_Class$Homework_1.coverage" NAME="Homework#1 Coverage Results" MODIFIED="1788033054608" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
-    <SUITE FILE_PATH="coverage/BINF5240_Class$Exercise_1_3.coverage" NAME="Exercise_1.3 Coverage Results" MODIFIED="1788491208846" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
-    <SUITE FILE_PATH="coverage/BINF5240_Class$Exercise_1_5.coverage" NAME="Exercise_1.5 Coverage Results" MODIFIED="1788538028641" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
-    <SUITE FILE_PATH="coverage/BINF5240_Class$Exercise_1_4.coverage" NAME="Exercise_1.4 Coverage Results" MODIFIED="1788533777302" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/BINF5240_Class$Exercise_1_3.coverage" NAME="Exercise_1.3 Coverage Results" MODIFIED="1788750798839" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/BINF5240_Class$Exercise_1_2.coverage" NAME="Exercise_1.2 Coverage Results" MODIFIED="1788725584729" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/BINF5240_Class$Exercise_1_5.coverage" NAME="Exercise_1.5 Coverage Results" MODIFIED="1788824006505" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/BINF5240_Class$Exercise_1_4.coverage" NAME="Exercise_1.4 Coverage Results" MODIFIED="1788808497687" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
     <SUITE FILE_PATH="coverage/BINF5240_Class$main.coverage" NAME="main Coverage Results" MODIFIED="1787932788407" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/BINF5240_Class$Exercise_1_1.coverage" NAME="Exercise_1.1 Coverage Results" MODIFIED="1788736726741" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
   </component>
 </project>
