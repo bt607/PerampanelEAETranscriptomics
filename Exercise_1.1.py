@@ -20,9 +20,6 @@ dna_sequence = 'gcatcacgttatgtcgactctgtgtggcgtctgctggg'
 first_translation_frame_start = dna_sequence[0:]
 second_translation_frame_start = dna_sequence[1:]
 third_translation_frame_start = dna_sequence[2:]
-PositionOfATG = dna_sequence.find(methionine_sequence.lower())
-Methionine_Frame = PositionOfATG % 3 + 1
 
 #Output results
-print("Methionine Position", str(PositionOfATG+1))
 print("Methionine Located in Frame" , Methionine_Frame)

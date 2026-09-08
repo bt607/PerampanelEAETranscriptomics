@@ -11,16 +11,10 @@ passengers = 90
 
 #-------------------------------------------------------
 #Function One------- Finding the length of a sequence
-def length(sequence):
-    return len(sequence)
 
 #Function Two------- Finding the position of a codon; using codon "gtg"
-def find_codon(sequence, codon):
-    return sequence.find(codon) + 1
 
 #Function Three------- Finding the frame of a codon; using codon "ATG"
-def find_frame(sequence, codon):
-    position = sequence.find(codon) + 1
     frame = (position % 3)
     return frame
 
@@ -33,11 +27,7 @@ def lowercase(codon):
     return codon.lower()
 
 #Function Six------- Determining the nucleotide content; using nucleotide "A" and "T"
-def  at_content(sequence):
-    a_count = sequence.count('a')
-    t_count = sequence.count('t')
     at_count = a_count + t_count
-    at_percent = (at_count / len(sequence)) * 100
     return at_percent
 
 #Function Seven------- Determining the average number of people per car
@@ -55,7 +45,6 @@ def people_in_last_car(drivers, passengers, people_per_car):
 #Function Nine------- Determining the carpool capacity
 def carpool_capacity(drivers, people_per_car):
     cars_driven = drivers
-    capacity = cars_driven * people_per_car
     return capacity
 
 #Function Ten------- Determining the percent of cars not used
