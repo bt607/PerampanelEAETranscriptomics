@@ -1,5 +1,5 @@
 #Exercise 3.1
-
+#Filename hard-coded --> need to add as parameter in configuration via sys.argv[]
 filename = "C:\\Users\\briea\\PycharmProjects\\BINF5240_Class\\sequence_2.txt"
 
 #Section to read the file------------------------------------
