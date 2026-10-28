@@ -58,5 +58,3 @@ def AA_sequence(sequence):
     return amino_acid_sequence
 #Output results-------------------------------------------------------------
 print("The amino acid sequence is:", AA_sequence(sequence_data))
-
-print(codon_data)
