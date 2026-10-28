@@ -5,6 +5,7 @@ dna_sequence = 'GCAGTAGTAGCGATCGATCGATGATCAGTCGATCATGCTAGCTAGCTAGCTTCAGTGGATCGGT
 
 #---------------------------------------------------------
 #Reversing the Sequence
+reverse_sequence = dna_sequence[::-1]
 
 #Function to determine the reverse nucleotide complement for both upper and lower case nucleotides
 def complement(reverse_sequence):
@@ -29,16 +30,13 @@ def complement(reverse_sequence):
             comp = 'c'
         else:
             comp = nuc
-    return comp
 
-#For Statement to combine reverse nucleotide complements from complement(reverse_sequence) function
-reverse_complement = ''
-
-for comp in reverse_sequence:
-    complement(reverse_sequence)
-    reverse_complement = reverse_complement + comp
+        reverse_complement = reverse_complement + comp
 
     return reverse_complement
 
 #----------------------------------------------------------
 #Output results
+print("The DNA sequence is:", dna_sequence)
+print("The reverse of the sequence is:", reverse_sequence)
+print("The reverse complement of the DNA sequence is:", complement(reverse_sequence))
