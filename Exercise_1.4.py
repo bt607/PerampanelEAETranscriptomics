@@ -9,6 +9,7 @@ Unknown_seq_2 = "GCGATCGAGCTAGCTAGCTAGCTAGCTGGGTAGGGCTGGATCGGATCGGATGACTGGGATTCC
 Unknown_seq_3 = "AGCTACGTAGCTAGCTTGGTCCCTAGCTAGCTATGGTCAAAGCCCTAGCTCAGCTCCCGATCCGATCGCTAGCTGTAGTCGATGGTGGTAGCTAGGCTAGCTGATCGATCGA"
 
 #-------------------------------------------------
+# Function One - Determining if the sequence starts with a Met codon
 def find_start_codon(sequence, codon):
     start_codon = sequence.find(codon)
 
@@ -18,7 +19,10 @@ def find_start_codon(sequence, codon):
         inicodon = False
     return inicodon
 
+# Function Two - Determining if the sequence has a frame 1 Met codon
 def find_frame(sequence,codon):
+    position = sequence.find(codon)
+    frame = position % 3 + 1
 
     if frame == 1:
         start = True
@@ -26,9 +30,11 @@ def find_frame(sequence,codon):
         start = False
     return start
 
+# Function Three - Determining the number of nucleotides in the sequence
 def length(sequence):
     return len(sequence)
 
+# Function Four - Determining the number of amino-acids in the sequence
 def amino_acid_count(sequence,codon, codon_2):
     start_position = min(sequence.find(codon), sequence.find(codon_2))
     count = 0
@@ -42,6 +48,7 @@ def amino_acid_count(sequence,codon, codon_2):
             count = count + 1
     return count
 
+# Function Five - Determining the GC content (% G or C nucleotides) in the sequence
 def gc_content(sequence):
     g_count = 0
     c_count = 0
@@ -57,9 +64,14 @@ def gc_content(sequence):
 
 #-----------------------------------------------------------
 #Output Results
+inicodon = find_start_codon(Anthrax_sequence, methionine_sequence)
 print("The [SASP] gene starts with Methionine:", inicodon)
 
+start = find_frame(Anthrax_sequence,methionine_sequence)
 print("The [SASP] gene has a frame 1 Met codon:", start)
+print("There are", length(Anthrax_sequence), "nucleotides in the gene.")
 
 codon = methionine_sequence
 codon_2= leucine_sequence
+print("The [SASP] gene has", amino_acid_count(Anthrax_sequence, codon, codon_2), "amino acids")
+print("The GC content of the [SASP] gene is", gc_content(Anthrax_sequence))
