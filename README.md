@@ -145,7 +145,7 @@ The script fits a PyDESeq2 model (~condition) and calculate contrasts for each t
 | Analysis                            | Output                                                            |
 |-------------------------------------|-------------------------------------------------------------------|
 | Differential Gene Expression        | Complete results and genes passing the adjusted p-value threshold |
-| Principal Component Analsysi (PCA)  | PCA plot and sample coordines                                     |
+| Principal Component Analsysi (PCA)  | PCA plot and sample coordinates                                     |
 | Hierarchical Clustering             | Clustered heatmap and gene-wise z-scores                          |
 | Volcano Plot                        | Visualization of differential gene expression                     |
 | Gene Set Enrichment Analysis (GSEA) | Lollipop plot, ranked genes and enrichment statistics             |
