@@ -51,14 +51,14 @@ PerampanelEAETranscriptomics/
             ├── gsea_lollipop_plot.png
             ├── gsea_ranked_genes.rnk
             └── gsea_results.tsv
-        ├── Extra
+        ├── Extra (e.g., additional GSEA data)
         └── PyDESeq2/
             ├── pydeseq2_results.tsv
             └── pydeseq2_significant_genes.tsv
 ```
 
 ## 1. RNA-seq Processing (Expanse HPC)
-Download siz paired-end SRA runs and prepare "samplesheet.csv" with sample identifiers, FASTQ paths and library strandedness according to the nf-core/rnaseq documentation: https://nf-co.re/rnaseq/3.26.0/
+Download six paired-end SRA runs and prepare "samplesheet.csv" with sample identifiers, FASTQ paths and library strandedness according to the nf-core/rnaseq documentation: https://nf-co.re/rnaseq/3.26.0/
 
 | Software/Reference   | Version/Setting                    |
 |----------------------|------------------------------------|
@@ -152,4 +152,4 @@ The script fits a PyDESeq2 model (~condition) and calculate contrasts for each t
 
 PCA is performed across all experimental conditions, while the remaining analyses are performed separately for each treatment versus reference comparison. Additional treatment groups generate numbered comparison directories (comparison_02, comparison_03, etc.). Heatmap and GSEA plot generation depends on sufficient variable genes and qualifying enrichment results, respectively.
 
-GSEApy also generates a report, gene sets, ranked data and execution logs in gsea_plots/ within each comparison directory. These auxiliary files are not listed individually.
+GSEA also generates a report, gene sets, ranked data and execution logs within each comparison directory. These auxiliary files are included under the PerampanelEAETranscriptomics/Results/comparison_01/Extra file path.
