@@ -24,7 +24,7 @@ Wasser, B., Ecker, M., Hanuscheck, N., Ellwardt, E., Gärtner, Y., Engeroff, K.,
 
 ## Computational Workflow
 
-
+<img width="3000" height="2100" alt="Computational_Workflow" src="https://github.com/user-attachments/assets/49064ea4-edd1-4eb0-ab31-253bdab3b982" />
 
 ## Repository Layout
 
@@ -35,6 +35,7 @@ PerampanelEAETranscriptomics/
 ├── Data/
     ├── Sample_Conditions.txt (metadata)
     ├── salmon.merged.gene_counts.tsv (gene counts per [SRR] sample)
+    ├── Extra_Data
     └── m5_mouse.gmt (GSEA reference genome)
 └── Results/
     └── comparison_01/
@@ -49,7 +50,8 @@ PerampanelEAETranscriptomics/
         ├── GSEA/
             ├── gsea_lollipop_plot.png
             ├── gsea_ranked_genes.rnk
-            └── gsea_results.tsv   
+            └── gsea_results.tsv
+        ├── Extra
         └── PyDESeq2/
             ├── pydeseq2_results.tsv
             └── pydeseq2_significant_genes.tsv
