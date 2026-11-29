@@ -35,7 +35,7 @@ PerampanelEAETranscriptomics/
 ├── Data/
     ├── Sample_Conditions.txt (metadata)
     ├── salmon.merged.gene_counts.tsv (gene counts per [SRR] sample)
-    └── mouse_gene_sets.gmt (GSEA reference genome)
+    └── m5_mouse.gmt (GSEA reference genome)
 └── Results/
     └── comparison_01/
         ├── PCA/
