@@ -1,0 +1,8 @@
+sample_id	condition
+SRR27146357	control
+SRR27146356	control
+SRR27146355	control
+SRR27146354	perampanel
+SRR27146353	perampanel
+SRR27146352	perampanel
+
