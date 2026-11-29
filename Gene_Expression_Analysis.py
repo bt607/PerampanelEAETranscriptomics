@@ -1,6 +1,6 @@
 #Gene Expression Analysis
 
-#Section 1: Extract Tar File to PyCharm folder ----------------------------------------------------------
+#Section 1: Extract Tar File to PyCharm folder (Inserted as reference for opening tarfile)---------------
 #import tarfile
 #with tarfile.open("rnaseq_counts.tar.gz" , "r:gz") as t:
     #t.extractall("AMPAR_Data_Analysis_Script")
@@ -64,43 +64,43 @@ os.makedirs(output, exist_ok=True)
 
 #Section 6: Load gene counts file ----------------------------------------------------------------------
 raw_counts = pd.read_csv(args.counts, sep='\t')
-missing_columns = {args.gene_id, args.gene_name} - set(raw_counts.columns)
+missing_columns = {args.gene_id, args.gene_name} - set(raw_counts.columns) # Find required gene annotation columns that are absent
 if missing_columns:
     raise ValueError(f"The counts file is missing column(s): {missing_columns}")
-if raw_counts[args.gene_id].duplicated().any():
+if raw_counts[args.gene_id].duplicated().any(): # Check for repeated IDs
     raise ValueError("Duplicate gene IDs in the counts file")
-gene_names = raw_counts.set_index(args.gene_id)[args.gene_name]
-counts = raw_counts.drop(columns=args.gene_name).set_index(args.gene_id).T
+gene_names = raw_counts.set_index(args.gene_id)[args.gene_name] # Create gene ID to gene symbol lookup Series
+counts = raw_counts.drop(columns=args.gene_name).set_index(args.gene_id).T # Remove symbols, index by gene ID and transpose to samples by genes
 counts = counts.apply(pd.to_numeric)
 if not np.isfinite(counts.to_numpy()).all():
     raise ValueError ("Counts contain missing values")
 if (counts < 0).any().any():
     raise ValueError("Counts contain negative values")
-counts = counts.round().astype(int)
+counts = counts.round().astype(int) # Round estimated counts and convert them to integers for PyDEseq2
 
 #Section 7: Load sample conditions file ---------------------------------------------------------------
 metadata = pd.read_csv(args.metadata, sep='\t', dtype=str)
 missing_columns = {args.sample_id, args.condition} - set(metadata.columns)
 if missing_columns:
     raise ValueError(f"The metadata file is missing column(s): {missing_columns}")
-metadata = metadata[[args.sample_id, args.condition]].copy()
+metadata = metadata[[args.sample_id, args.condition]].copy() # keep only sample ID and condition columns in a copy
 metadata = metadata.rename(columns={args.condition: "condition"})
 metadata = metadata.apply(lambda column: column.str.strip())
 if metadata.isna().any().any() or (metadata == "").any().any():
     raise ValueError("The metadata file is missing sample IDs or conditions")
-metadata = metadata.set_index(args.sample_id)
+metadata = metadata.set_index(args.sample_id) # Set sample IDs are the metadata row index
 if metadata.index.has_duplicates or set(metadata.index) != set(counts.index):
     raise ValueError("Duplicate or mismatched sample IDs in the metadata file")
-metadata = metadata.loc[counts.index]
+metadata = metadata.loc[counts.index] # Reorder metadata rows to match the counts matrix
 
 #Section 8: Identify all treatment groups against the reference ---------------------------------------------------
 conditions = metadata["condition"].drop_duplicates().tolist()
 reference = args.reference
-if len(conditions) < 2 or reference not in conditions:
+if len(conditions) < 2 or reference not in conditions: # Require at least two groups and a valid reference
     raise ValueError(f"Provide a valid reference among {conditions}, with at least two groups")
-treatments = [condition for condition in conditions if condition !=reference]
-condition_order = [reference] + treatments
-metadata["condition"] = pd.Categorical(metadata["condition"], categories=condition_order)
+treatments = [condition for condition in conditions if condition !=reference] # Collect all nonreference conditions as treatment groups
+condition_order = [reference] + treatments # Place the reference first in the condition ordering
+metadata["condition"] = pd.Categorical(metadata["condition"], categories=condition_order) # Encode conditions as categorical values with the specified categories
 colors = dict(zip(condition_order, sns.color_palette("husl", len(condition_order))))
 print(metadata["condition"].value_counts())
 
@@ -109,9 +109,9 @@ counts = counts.loc[:, counts.sum(axis=0) >= args.min_count]
 if min(counts.shape) < 2 or len(counts) <= len(conditions):
     raise ValueError("Insufficient genes or residual degrees of freedom")
 print("Genes retained:", counts.shape[1])
-dds = DeseqDataSet(counts=counts, metadata=metadata, design="~condition")
-dds.deseq2()
-norm = pd.DataFrame(dds.layers["normed_counts"], index=dds.obs_names, columns=dds.var_names)
+dds = DeseqDataSet(counts=counts, metadata=metadata, design="~condition") # initialize PyDESeq2 dataset with condition as design factor
+dds.deseq2() # Fit DESeq2 model, including normalization and dispersion estimation
+norm = pd.DataFrame(dds.layers["normed_counts"], index=dds.obs_names, columns=dds.var_names) # Extract size-factor-normalized countrs w/sample and gene labels
 log_counts = np.log2(norm+1)
 
 all_results={}
@@ -125,11 +125,11 @@ for number, treated in enumerate(treatments,start=1):
     with open(os.path.join(folder, "comparison.txt"), "w", encoding="utf-8") as handle:
         handle.write(comparison + "\n")
     stats = DeseqStats(dds, contrast=["condition", treated, reference])
-    stats.summary()
+    stats.summary() # Run the contrast statistics and print summary
     results = stats.results_df.copy()
     results.insert(0, args.gene_name, gene_names.reindex(results.index))
     results.to_csv(os.path.join(folder, "pydeseq2_results.tsv"), sep='\t')
-    sig = results[results["padj"] < args.adj_pvalue].sort_values("padj")
+    sig = results[results["padj"] < args.adj_pvalue].sort_values("padj") # Select genes below adjusted p-value cutoff and sort by padj
     sig.to_csv(os.path.join(folder, "pydeseq2_significant_genes.tsv"), sep='\t')
     print("Significant genes:", len(sig))
 
@@ -141,7 +141,7 @@ for number, treated in enumerate(treatments,start=1):
 top_genes = log_counts.var(axis=0).nlargest(args.pca_genes).index
 if len(top_genes) < 2:
     raise ValueError("PCA requires at least two genes")
-pca = PCA(n_components=2)
+pca = PCA(n_components=2) # Initialize PCA with two principal components
 coordinates = pca.fit_transform(log_counts[top_genes])
 pca_table = pd.DataFrame(coordinates, index=norm.index, columns = ["PC1", "PC2"])
 pca_table["condition"] = metadata["condition"]
@@ -151,7 +151,7 @@ for condition in condition_order:
     group = pca_table[pca_table["condition"] == condition]
     plt.scatter(group["PC1"], group["PC2"], label=condition, color=colors[condition], s=65)
 texts=[]
-for sample, row in pca_table.iterrows():
+for sample, row in pca_table.iterrows(): # Iterate over sample IDs and PCA coordinates
     texts.append(plt.text(row["PC1"], row["PC2"], sample, fontsize=8))
 variance = pca.explained_variance_ratio_ * 100
 plt.xlabel(f"PC1 ({variance[0]:.1f}% variance)")
@@ -172,7 +172,7 @@ for treated in treatments:
     comparison = f"{treated} vs {reference}"
     folder = comparison_folders[treated]
     sig = all_significant[treated]
-    samples = metadata.index[metadata["condition"].isin([reference,treated])]
+    samples = metadata.index[metadata["condition"].isin([reference,treated])] # Select samples belonging to reference or current treatment
     samples = metadata.loc[samples].sort_values("condition").index
     if len(sig) >=2:
         heat_genes = sig.head(args.heatmap_genes).index
@@ -180,7 +180,7 @@ for treated in treatments:
     else:
         heat_genes = log_counts.loc[samples].var(axis=0).nlargest(args.heatmap_genes).index
         heat_title = "Most variable genes (not selected by significance)"
-    heat = log_counts.loc[samples, heat_genes].T
+    heat = log_counts.loc[samples, heat_genes].T # Extract log-normalized expression and transpose to genes by samples
     heat = heat.loc[heat.std(axis=1) > 0]
     if len(heat) >=2:
         heat = heat.sub(heat.mean(axis=1), axis=0).div(heat.std(axis=1),axis=0)
@@ -207,7 +207,7 @@ for treated in treatments:
     results = all_results[treated]
     volcano = results.dropna(subset=["padj", "log2FoldChange"]).copy()
     volcano["neg_log10_padj"] = -np.log10(volcano["padj"].clip(lower=1e-300))
-    up = (volcano["padj"] < args.adj_pvalue) & (volcano["log2FoldChange"] >= args.log_cutoff)
+    up = (volcano["padj"] < args.adj_pvalue) & (volcano["log2FoldChange"] >= args.log_cutoff) # Identity significantly higher-expression genes meeting fold-change cutoff
     down = (volcano["padj"] < args.adj_pvalue) & (volcano["log2FoldChange"] <= -args.log_cutoff) & ~up
     other = ~(up|down)
     plt.figure(figsize=(8,6))
@@ -249,7 +249,7 @@ for treated in treatments:
     rank_data = results.dropna(subset=[args.gene_name, "stat"]).copy()
     rank_data[args.gene_name] = rank_data[args.gene_name].astype(str).str.strip()
     rank_data = rank_data[(rank_data[args.gene_name] != "") & np.isfinite(rank_data["stat"])]
-    rank_data["abs_stat"] = rank_data["stat"].abs()
+    rank_data["abs_stat"] = rank_data["stat"].abs() # Calculate absolute Wald statistics for duplicate-symbol resolution
     rank_data = rank_data.sort_values("abs_stat", ascending=False).drop_duplicates(args.gene_name)
     ranked = rank_data.set_index(args.gene_name)["stat"].sort_values(ascending=False)
     ranked.to_csv(os.path.join(folder, "gsea_ranked_genes.rnk"), sep='\t', header=False)
@@ -286,7 +286,7 @@ for treated in treatments:
     plt.hlines(y, 0, plot_data["NES"], color="black", linewidth=1.2)
     dots = plt.scatter(plot_data["NES"], y, s=plot_data["Count"] * scale, c=plot_data["FDR q-val"],
                        cmap="viridis", zorder=3)
-    plt.yticks(y, plot_data["Term"].str.replace("_", " "), fontsize=8)
+    plt.yticks(y, plot_data["Term"].str.replace("_", " "), fontsize=8) # Display gene-set names with underscores replaced by spaces
     plt.axvline(0, color="gray", linewidth=1)
     limit = max(abs(plot_data["NES"])) * 1.25
     plt.xlim(-limit, limit)
