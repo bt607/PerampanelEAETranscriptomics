@@ -32,25 +32,27 @@ Wasser, B., Ecker, M., Hanuscheck, N., Ellwardt, E., Gärtner, Y., Engeroff, K.,
 PerampanelEAETranscriptomics/
 ├── README.md
 ├── Gene_Expression_Analysis.py (main.py)
+├── Documents/
+│   └── Expanse_Troubleshooting_Summary.docx
 ├── Data/
-    ├── Sample_Conditions.txt (metadata)
-    ├── salmon.merged.gene_counts.tsv (gene counts per [SRR] sample)
-    ├── Extra_Data
-    └── m5_mouse.gmt (GSEA reference genome)
+│   ├── Sample_Conditions.txt (metadata)
+│   ├── salmon.merged.gene_counts.tsv (gene counts per [SRR] sample)
+│   ├── Extra_Data
+│   └── m5_mouse.gmt (GSEA reference genome)
 └── Results/
     └── comparison_01/
         ├── PCA/
-            ├── pca_plot.png
-            └── pca_coordinates.tsv
+        │   ├── pca_plot.png
+        │   └── pca_coordinates.tsv
         ├── Heatmap/
-            ├── heatmap_plot.png
-            └── heatmap_zscores.tsv
+        │   ├── heatmap_plot.png
+        │   └── heatmap_zscores.tsv
         ├── Volcano/
-            └──  volcano_plot.png 
+        │   └──  volcano_plot.png 
         ├── GSEA/
-            ├── gsea_lollipop_plot.png
-            ├── gsea_ranked_genes.rnk
-            └── gsea_results.tsv
+        │   ├── gsea_lollipop_plot.png
+        │   ├── gsea_ranked_genes.rnk
+        │   └── gsea_results.tsv
         ├── Extra (e.g., additional GSEA data)
         └── PyDESeq2/
             ├── pydeseq2_results.tsv
