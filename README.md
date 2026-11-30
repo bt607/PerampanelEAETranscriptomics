@@ -157,3 +157,5 @@ The script fits a PyDESeq2 model (~condition) and calculate contrasts for each t
 PCA is performed across all experimental conditions, while the remaining analyses are performed separately for each treatment versus reference comparison. Additional treatment groups generate numbered comparison directories (comparison_02, comparison_03, etc.). Heatmap and GSEA plot generation depends on sufficient variable genes and qualifying enrichment results, respectively.
 
 GSEA also generates a report, gene sets, ranked data and execution logs within each comparison directory. These auxiliary files are included under the PerampanelEAETranscriptomics/Results/comparison_01/Extra file path.
+
+Disclaimer: Portions of the code in this repository were generated or refined with the assistance of AI tools (e.g., Claude, ChatGPT). All AI-assisted outputs have been reviewed, tested, and verified by human maintainers for accuracy and functionality. The project creator takes full accountability for the codebase. Always be aware of AI hallucinations.
