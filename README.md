@@ -37,7 +37,8 @@ PerampanelEAETranscriptomics/
 ├── Data/
 │   ├── Sample_Conditions.txt (metadata)
 │   ├── salmon.merged.gene_counts.tsv (gene counts per [SRR] sample)
-│   ├── Extra_Data
+│   ├── Extra_Data/
+│   │   └── (Additional Salmon data)
 │   └── m5_mouse.gmt (GSEA reference genome)
 └── Results/
     └── comparison_01/
@@ -53,7 +54,8 @@ PerampanelEAETranscriptomics/
         │   ├── gsea_lollipop_plot.png
         │   ├── gsea_ranked_genes.rnk
         │   └── gsea_results.tsv
-        ├── Extra (e.g., additional GSEA data)
+        ├── Extra/
+        │    └── (Additional GSEA data)
         └── PyDESeq2/
             ├── pydeseq2_results.tsv
             └── pydeseq2_significant_genes.tsv
